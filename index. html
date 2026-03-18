@@ -1,0 +1,33 @@
+import os
+import replicate
+
+# Apni Replicate API key yahan paste karein
+os.environ["REPLICATE_API_TOKEN"] = "YOUR_REPLICATE_API_TOKEN_HERE"
+
+def generate_2d_animation(prompt):
+    print(f"Aapki 2D animation video generate ho rahi hai: '{prompt}'...")
+    
+    # Hum yahan prompt mein explicitly '2d animation' add kar rahe hain 
+    # taaki AI ko style samajh aaye
+    enhanced_prompt = prompt + ", 2d animation, flat colors, cartoon style, high quality"
+    
+    try:
+        # Text-to-video model ko call karna (Example: Damo text-to-video)
+        output = replicate.run(
+            "cjwbw/damo-text-to-video:1e205ea73084bd123100cb34ebdd4de5e612988102d4b4a1b80c5417ab46714e",
+            input={
+                "prompt": enhanced_prompt,
+                "num_frames": 24,
+                "fps": 8
+            }
+        )
+        print("\nVideo Ready!")
+        print("Is link par click karke apni video download karein:", output)
+        return output
+        
+    except Exception as e:
+        print("Ek error aayi:", e)
+
+# Yahan apna prompt dalein
+user_prompt = "A cute dog flying in the sky with a red cape"
+generate_2d_animation(user_prompt)
